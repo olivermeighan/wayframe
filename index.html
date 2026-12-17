@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b24">
+  <meta name="description" content="Record a journey, reconstruct the route and replay it as an animated map.">
+  <title>Wayframe — Journey Recorder</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Wayframe home"><span class="brand-mark">W</span><span>wayframe</span></a>
+    <span class="top-note">YOUR JOURNEYS, REPLAYED</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">JOURNEY RECORDER · EARLY ACCESS</p>
+        <h1>Go somewhere.<br><em>Keep the story.</em></h1>
+        <p class="lede">Record a journey, match sparse GPS snapshots to the road network, then turn the route into a replay worth sharing.</p>
+      </div>
+      <div class="status-pill"><span class="status-dot"></span><span id="appStatus">Ready for your next journey</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="map-panel">
+        <div id="map" aria-label="Journey map"></div>
+        <div class="map-overlay map-top">
+          <span class="map-tag"><span class="live-dot"></span><span id="mapMode">MAP PREVIEW</span></span>
+          <button class="icon-button" id="locateBtn" title="Centre map on your location" aria-label="Centre map on your location">◎</button>
+        </div>
+        <div class="map-overlay map-bottom">
+          <span id="mapHint">Load a sample route or start recording</span>
+          <span class="map-attribution">© OpenStreetMap contributors</span>
+        </div>
+      </div>
+
+      <aside class="control-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR SESSION</p><h2 id="sessionTitle">New journey</h2></div>
+          <span class="record-state" id="recordState"><i></i> READY</span>
+        </div>
+
+        <label class="field-label" for="journeyName">Journey name</label>
+        <input id="journeyName" class="text-input" maxlength="60" placeholder="e.g. Weekend in the Lakes" value="My journey">
+
+        <label class="field-label" for="transport">Travel mode</label>
+        <select id="transport" class="text-input">
+          <option value="driving">Car / campervan</option>
+          <option value="motorcycle">Motorcycle</option>
+          <option value="cycling">Cycling</option>
+          <option value="walking">Walking / hiking</option>
+          <option value="boat">Boat</option>
+        </select>
+
+        <div class="stats-grid">
+          <div class="stat"><span>DISTANCE</span><strong id="distance">0.0 <small>km</small></strong></div>
+          <div class="stat"><span>ELAPSED</span><strong id="elapsed">00:00</strong></div>
+          <div class="stat"><span>GPS POINTS</span><strong id="pointCount">0</strong></div>
+        </div>
+
+        <div class="button-stack">
+          <button class="button primary" id="startBtn"><span>●</span> Start recording</button>
+          <div class="button-row">
+            <button class="button secondary" id="pauseBtn" disabled>Pause</button>
+            <button class="button secondary" id="finishBtn" disabled>Finish</button>
+          </div>
+          <button class="button quiet" id="sampleBtn">Explore a sample journey <span>↗</span></button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="import-row">
+          <div><strong>Already have a GPS track?</strong><p>Import a GPX file from another app or device.</p></div>
+          <label class="button small secondary file-button">Import GPX<input id="gpxInput" type="file" accept=".gpx,application/gpx+xml,application/xml,text/xml"></label>
+        </div>
+        <p class="privacy-note">Your recorded journeys stay on this device. Location is only accessed after you press Start.</p>
+      </aside>
+    </section>
+
+    <section class="replay-section" id="replaySection">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE FINISHED JOURNEY</p><h2>Replay your route</h2></div>
+        <span class="beta-label">BETA</span>
+      </div>
+      <div class="replay-card">
+        <div class="replay-copy">
+          <h3 id="replayName">Your journey will appear here</h3>
+          <p id="replayDescription">Record a trip or import a GPX file. We'll build a clean route and animate it across the map.</p>
+          <div class="replay-actions">
+            <button class="button primary" id="playBtn" disabled>▶ Play replay</button>
+            <button class="button secondary" id="exportBtn" disabled>Export video</button>
+            <button class="button quiet" id="downloadGpxBtn" disabled>Download GPX</button>
+          </div>
+          <p class="export-note" id="exportNote">Video export is generated in your browser. MP4 support varies; WebM is used where available.</p>
+        </div>
+        <div class="replay-visual">
+          <div class="replay-visual-top"><span>ROUTE PLAYBACK</span><span id="replayDuration">—</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+          <div class="replay-visual-bottom"><span id="replayStart">START —</span><span id="replayEnd">FINISH —</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section">
+      <div><p class="eyebrow">HOW WAYFRAME WORKS</p><h2>Less tracking.<br><em>More remembering.</em></h2></div>
+      <div class="how-grid">
+        <article><span>01</span><h3>Record</h3><p>Capture location snapshots while you travel. The app stores them locally on your device.</p></article>
+        <article><span>02</span><h3>Reconstruct</h3><p>Where supported, match the snapshots to mapped roads. Simplify the geometry without losing the shape.</p></article>
+        <article><span>03</span><h3>Replay</h3><p>Animate the journey, then export a short video or keep the route as a GPX file.</p></article>
+      </div>
+    </section>
+
+    <footer><span>WAYFRAME · PROTOTYPE 0.1</span><span>Built for the journey ahead.</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./app.js"></script>
+</body>
+</html>
